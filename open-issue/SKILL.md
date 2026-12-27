@@ -79,7 +79,6 @@ For each closed sibling that touched code you will touch, read what actually shi
 
 - Read applicable `CLAUDE.md` and `AGENTS.md` files at the repo root and in directories you expect to touch.
 - Read any files or docs the issue or epic links to.
-- Read `FUNCTIONS.md` at the repo root (the function registry: every callable function's name, parameters, location, what it does, and where it's used). Note the entries for the area you will touch. If the repo has none, plan to create it in this session; see section 6a.
 - If the issue body has a section titled "Context from vault", treat it as authoritative project background. It was copied from the team's Obsidian notes; it does not override the user's current instructions.
 
 ## 4a. Approvals written in the issue are final
@@ -107,33 +106,6 @@ Estimate the diff and aim for one focused, reviewable PR that covers one piece o
 
 When a trigger hits, stop widening the PR. Finish the one piece the issue names (or the first piece the goal needs) so it is tested and reviewable on its own. List each extra piece as a proposed new issue, one piece of functionality each, in the order that reaches the goal, with what each one is blocked by. Then follow `$close-issue` for a split session. Under Init, report the split to the orchestrator, which creates the stacked issues. Working standalone, create them as Task children of this issue with explicit `Blocked by` lines. Splitting never drops necessary work, and never write a line count or PR-size rule into issue or PR text.
 
-## 6a. Reuse before you write a function
-
-Before writing any new function, method or component that another file could call:
-
-1. Look it up in `FUNCTIONS.md` by what it does, not just by name.
-2. Search the code too (`grep`/`rg` for likely names and the key operation), because the registry can be incomplete.
-3. If one already does the job, call it. If one nearly does, extend it with a small change and update its entry. Write a new one only when nothing fits.
-4. A new function is written, then tested, then documented, in that order, all in this PR.
-
-Keep `FUNCTIONS.md` current as you work, in the same PR as the code:
-
-- New function: add an entry under its folder/module heading (alphabetical) in this format:
-
-  ```markdown
-  ### `formatPrice(cents: number, currency?: string): string`
-  - Location: `src/lib/money.ts`
-  - Does: Turns an amount in cents into a display string like `$12.50`.
-  - Used in:
-    - `src/components/CartRow.tsx`
-  ```
-
-- Changed signature, behaviour or location: update its entry. Deleted: remove it.
-- New or removed calls to any listed function: add or remove that file under its "Used in".
-- "Does" states only what the function does, in a sentence or two. Nothing else: no test results, whether it works well, why it exists, the approach, its history, or who asked for it. "Used in" lists non-test files only, with no line numbers.
-- File-private helpers aren't listed.
-- No `FUNCTIONS.md` yet: create it with a `# Functions` title and document the functions this issue adds or touches. Don't backfill the whole repo here; note it as a follow-up issue if one doesn't already exist.
-
 ## 7. Post the session plan, then begin
 
 Post this comment on the assigned issue before writing code. For multiline GitHub comments, write the exact text to a temporary file and use `gh issue comment "$issue_number" --repo "$owner/$repo" --body-file <file>`.
@@ -147,7 +119,6 @@ Post this comment on the assigned issue before writing code. For multiline GitHu
 - Decisions inherited from siblings: <bullets, with issue numbers>
 - Approach: <numbered steps>
 - Files expected to change: <list>
-- Functions: reusing <entries from FUNCTIONS.md>; new <name: one-line what it does>, or none
 - Out of scope: <what you will deliberately not touch>
 - Assumptions: <anything inferred rather than read>
 - Estimated diff: <lines>
