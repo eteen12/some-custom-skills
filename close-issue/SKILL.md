@@ -21,7 +21,6 @@ For multiline PR descriptions and comments, write the exact text to a temporary 
 ## 1. Get the code into a PR
 
 - Work from the assigned issue's worktree. Inspect its branch and diff, and identify the changes belonging to this session.
-- Check `FUNCTIONS.md` against the diff (see [open-issue section 6a](../open-issue/SKILL.md)): every callable function this session added has an entry; changed, moved or deleted ones are updated or removed; "Used in" lists match the calls added or removed. Fix it before committing. The org `claude-review` check flags a stale registry.
 - Run the test suite. Record pass or fail, including any checks that could not run. Do not stop on a failure; report it and continue the handoff.
 - Commit the issue's changes with a message that names the issue: `<summary> (#<issue-number>)`. Stage only the intended changes; do not include unrelated work or secrets.
 - Push the branch. Open a PR if one does not exist using `gh pr create --repo "$owner/$repo" --title "<summary>" --body-file <file>`. Include `Closes #<issue-number>` in its body. If a PR already exists for this branch, push to it. Use a draft PR for partial or blocked implementation or failing required checks, and describe the remaining work.
@@ -37,7 +36,6 @@ If a PR exists, comment on it:
 - What changed and why: <three to five sentences>
 - Read in this order: <files, ordered so the reviewer sees the core change first>
 - Riskiest part: <the one thing the reviewer should think hardest about>
-- FUNCTIONS.md: <entries added, changed or removed; or no callable functions changed>
 - Verified by: <tests run, manual checks, commands and summarized output>
 - Not verified: <anything you could not run or check>
 ```
